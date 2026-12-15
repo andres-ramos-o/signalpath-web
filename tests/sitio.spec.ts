@@ -100,3 +100,59 @@ test('el menú marca la sección actual', async ({ page }, info) => {
   await page.evaluate(() => scrollBy(0, 200));
   await expect(page.locator('header nav a[href="#paquetes"]')).toHaveAttribute('aria-current', 'true');
 });
+
+test.describe('compartir y buscadores', () => {
+  for (const p of [
+    { ruta: './', imagen: 'og/web.png' },
+    { ruta: 'aplicaciones.html', imagen: 'og/aplicaciones.png' },
+  ]) {
+    test(`${p.ruta} tiene tarjeta para compartir y URL canónica`, async ({ page, request }) => {
+      await page.goto(p.ruta);
+      const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+      expect(og).toMatch(new RegExp(`^https://.+/${p.imagen.replace('.', '\\.')}$`));
+      await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      // la imagen existe en el sitio compilado
+      const local = await request.get(p.imagen);
+      expect(local.status()).toBe(200);
+      expect(local.headers()['content-type']).toContain('image/png');
+    });
+  }
+
+  test('la portada trae datos de negocio local válidos', async ({ page }) => {
+    await page.goto('./');
+    const json = await page.locator('script[type="application/ld+json"]').textContent();
+    const datos = JSON.parse(json ?? '{}');
+    expect(datos['@type']).toBe('ProfessionalService');
+    expect(datos.telephone).toContain('55 1861 2602');
+  });
+
+  test('robots.txt apunta al sitemap', async ({ request }) => {
+    const r = await request.get('robots.txt');
+    expect(await r.text()).toMatch(/Sitemap: https:\/\/.+\/sitemap-index\.xml/);
+  });
+
+  test('una ruta que no existe muestra la página 404 con salida al inicio', async ({ page }) => {
+    const r = await page.goto('no/existe');
+    expect(r?.status()).toBe(404);
+    await expect(page.locator('h1')).toHaveText('Esta ruta no lleva a ningún lado.');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await page.getByRole('link', { name: 'Ir al inicio' }).click();
+    await expect(page.locator('h1')).toContainText('Sitios web que llenan tu');
+  });
+});
+
+test('cada clic a WhatsApp se registra como conversión', async ({ page, context }) => {
+  await context.route('https://wa.me/**', (r) => r.abort());
+  await page.addInitScript(() => {
+    (window as unknown as { eventos: unknown[] }).eventos = [];
+    (window as unknown as { umami: unknown }).umami = {
+      track: (n: string, d: unknown) => (window as unknown as { eventos: unknown[] }).eventos.push([n, d]),
+    };
+  });
+  await page.goto('./');
+  await page.locator('header .js-wa').click({ modifiers: [] });
+  const eventos = await page.evaluate(() => (window as unknown as { eventos: unknown[] }).eventos);
+  expect(eventos).toEqual([['WhatsApp', expect.objectContaining({ origen: 'encabezado' })]]);
+});
