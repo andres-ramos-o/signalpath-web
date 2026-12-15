@@ -1,0 +1,12 @@
+---
+interface Props {
+  waMsg: string;
+}
+const { waMsg } = Astro.props;
+---
+
+<a class="flota oculta js-wa" href="#" data-msg={waMsg} aria-label="Escribir por WhatsApp">
+  <svg aria-hidden="true">
+    <use href="#wa"></use>
+  </svg>
+</a>

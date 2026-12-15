@@ -1,0 +1,21 @@
+---
+interface Props {
+  inicio: string;
+}
+const { inicio } = Astro.props;
+---
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href={inicio}>
+      <svg aria-hidden="true">
+        <use href="#lg-dk"></use>
+      </svg>
+      <span class="lt">
+        Signalpath<small>De la idea a la solución</small>
+      </span>
+    </a>
+    <p>Estudio de software y sitios web a medida · Ecatepec, Estado de México</p>
+    <p>© {new Date().getFullYear()} Signalpath</p>
+  </div>
+</footer>

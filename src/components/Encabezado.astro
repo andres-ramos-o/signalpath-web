@@ -1,0 +1,41 @@
+---
+// Encabezado común. `otra` es el enlace a la otra página del sitio y va primero en el menú.
+interface Enlace {
+  href: string;
+  texto: string;
+}
+interface Props {
+  inicio: string;
+  otra: Enlace;
+  anclas: Enlace[];
+  waMsg: string;
+}
+const { inicio, otra, anclas, waMsg } = Astro.props;
+---
+
+<header>
+  <div class="wrap">
+    <a class="logo" href={inicio} aria-label="Signalpath, de la idea a la solución. Inicio">
+      <svg aria-hidden="true">
+        <use href="#lg-dk"></use>
+      </svg>
+      <span class="lt">
+        Signalpath<small>De la idea a la solución</small>
+      </span>
+    </a>
+    <nav aria-label="Menú">
+      <a class="ap" href={otra.href}>
+        {otra.texto}
+      </a>
+      {anclas.map((a) => (
+        <a href={a.href}>{a.texto}</a>
+      ))}
+    </nav>
+    <a class="btn btn-sol js-wa" href="#" data-msg={waMsg}>
+      <svg aria-hidden="true">
+        <use href="#wa"></use>
+      </svg>
+      <span>Escríbenos</span>
+    </a>
+  </div>
+</header>

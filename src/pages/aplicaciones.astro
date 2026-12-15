@@ -1,0 +1,542 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/apps.css';
+import { capasIso } from '../lib/capas';
+
+// Tamaños de proyecto (los precios siguen por confirmar)
+const tams = [
+  {
+    n: 'Módulo',
+    w: '3 a 7 días hábiles',
+    s: [0.6, 1.4],
+    para: 'Una pieza que resuelve un problema concreto.',
+    ej: ['Agenda o reservas', 'Cotizador o formulario inteligente', 'Reporte automático'],
+  },
+  {
+    n: 'Aplicativo',
+    w: '2 a 3 semanas',
+    s: [2, 3],
+    top: true,
+    para: 'Un sistema completo para un proceso de tu negocio.',
+    ej: ['Varios usuarios y permisos', 'Panel con reportes', 'Integraciones con lo que ya usas'],
+  },
+  {
+    n: 'Plataforma',
+    w: '4 a 6 semanas',
+    s: [4, 6],
+    para: 'Para muchos usuarios, sedes o canales a la vez.',
+    ej: ['Varias áreas o sucursales', 'Automatización a gran escala', 'Portal para tus clientes'],
+  },
+];
+const iso = capasIso();
+---
+
+<Base
+  titulo="Aplicaciones a medida · Signalpath"
+  descripcion="Signalpath, de la idea a la solución. Aplicaciones y sistemas a medida para que tu equipo trabaje mejor. Descubrimiento, prototipo, construcción por etapas y soporte."
+  resumen="Página del sitio de Signalpath dedicada a aplicaciones y sistemas a medida. Una portada animada con capas isométricas que se juntan al deslizar, qué construye el estudio, cómo trabaja, tamaños de proyecto con plazos, un caso anónimo y preguntas, con contacto por WhatsApp. Diseño minimalista con bloques tipo bento en azul medianoche, azul polvo y amarillo girasol."
+  inicio="./"
+  otra={{ href: './', texto: 'Sitios web' }}
+  anclas={[
+    { href: '#como', texto: 'Cómo trabajamos' },
+    { href: '#precios', texto: 'Paquetes' },
+    { href: '#casos', texto: 'Trabajo' },
+    { href: '#preguntas', texto: 'Preguntas' },
+  ]}
+  waMsg="Hola, vi la página de aplicaciones de Signalpath y quiero información."
+>
+  <div class="pin">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div>
+          <p class="kick">
+            Estudio de software <i>/</i> México
+          </p>
+          <h1>
+            <span>De la idea</span>{' '}
+            <span class="l2" id="l2">
+              a la solución.
+            </span>
+          </h1>
+          <p class="lead">Diseñamos aplicaciones y sistemas a medida para que tu equipo trabaje mejor.</p>
+          <a
+            class="btn btn-sol js-wa"
+            href="#"
+            data-msg="Hola, tengo una idea para una aplicación y quiero platicarla con Signalpath."
+          >
+            Cuéntanos tu idea{' '}
+            <svg aria-hidden="true">
+              <use href="#fl" />
+            </svg>
+          </a>
+        </div>
+        <svg
+          class="iso"
+          id="iso"
+          viewBox="0 0 560 560"
+          role="img"
+          aria-label="Tres capas de un aplicativo que se juntan en una sola pieza con la S de Signalpath encima"
+          set:html={iso}
+        />
+        <div class="avance" aria-hidden="true">
+          <a href="#que" id="hint">
+            Desliza hacia abajo ↓
+          </a>
+          <div class="riel">
+            <b id="rb"></b>
+            <i id="ri"></i>
+          </div>
+          <span class="etapa" id="et">
+            01 · Idea
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="que">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">01</span>
+        <h2>Qué construimos</h2>
+        <p class="lead">
+          Software hecho para tu proceso, no al revés. Funciona en computadora y en celular, y es tuyo.
+        </p>
+      </div>
+      <div class="bento">
+        <div class="tile wide">
+          <div class="ic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0A1A38"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M3 9h18M9 9v11" />
+            </svg>
+          </div>
+          <h3>Sistemas internos que reemplazan el Excel</h3>
+          <p>
+            Inventarios, órdenes, expedientes, cobranza o lo que hoy vive en hojas sueltas, chats y libretas. Un solo
+            lugar, con permisos por persona y reportes al día.
+          </p>
+          <div class="antes">
+            <div>
+              <small>Antes</small>
+              <span>4 hojas de cálculo y un grupo de WhatsApp</span>
+            </div>
+            <div class="si">
+              <small>Después</small>
+              <span>Un panel con todo y un historial de cada cambio</span>
+            </div>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="ic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#FFC20D"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+            </svg>
+          </div>
+          <h3>Portales para tus clientes</h3>
+          <p>Pedidos, citas, seguimiento y documentos, sin que tengan que llamarte.</p>
+        </div>
+        <div class="tile stat">
+          <span class="big">3 días</span>
+          <p>hábiles de descubrimiento para darte precio cerrado y plan de trabajo.</p>
+        </div>
+        <div class="tile t2">
+          <div class="ic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#FFC20D"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h11M4 12h7M4 17h11" />
+              <path d="M17 4l3 3-3 3M14 14l3 3-3 3" />
+            </svg>
+          </div>
+          <h3>Automatización e integraciones</h3>
+          <p>
+            Conectamos lo que ya usas: avisos por WhatsApp o correo, hojas de cálculo, pagos y facturación. Las tareas
+            repetitivas se hacen solas.
+          </p>
+        </div>
+        <div class="tile t2">
+          <div class="ic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#FFC20D"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 20V10M10 20V4M16 20v-7M21 20H3" />
+            </svg>
+          </div>
+          <h3>Plataformas y tableros</h3>
+          <p>Cuando son muchos usuarios, sedes o canales: un tablero que concentra todo y te deja decidir con datos.</p>
+        </div>
+        <div class="tile t2">
+          <div class="ic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#FFC20D"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <path d="M11 18h2" />
+            </svg>
+          </div>
+          <h3>En la computadora y en el celular</h3>
+          <p>
+            Aplicaciones web que tu equipo abre desde cualquier dispositivo y puede instalar en la pantalla de inicio,
+            sin descargas de tiendas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">02</span>
+        <h2>Cómo trabajamos</h2>
+        <p class="lead">Primero entendemos, después construimos. Ves avances reales en cada etapa.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <span class="n">1</span>
+          <h3>Descubrimiento</h3>
+          <p>
+            Tres días hábiles para entender tu proceso, definir qué se construye primero y darte precio y fecha
+            cerrados.
+          </p>
+          <span class="dato">Se descuenta del proyecto</span>
+        </div>
+        <div class="paso">
+          <span class="n">2</span>
+          <h3>Prototipo</h3>
+          <p>Pantallas que puedes tocar y probar con tu equipo antes de programar en serio.</p>
+        </div>
+        <div class="paso">
+          <span class="n">3</span>
+          <h3>Construcción por etapas</h3>
+          <p>Entregamos por partes que ya funcionan. Tú apruebas cada etapa antes de seguir.</p>
+        </div>
+        <div class="paso">
+          <span class="n">4</span>
+          <h3>Lanzamiento y soporte</h3>
+          <p>Lo ponemos en marcha, capacitamos a tu equipo y lo cuidamos cada mes.</p>
+        </div>
+      </div>
+      <div class="cobro">
+        <h3>Pagas conforme avanzamos</h3>
+        <div class="barras">
+          <div style="width:30%">
+            <b>30%</b>al iniciar
+          </div>
+          <div class="m" style="width:40%">
+            <b>40%</b>repartido en las etapas
+          </div>
+          <div class="f" style="width:30%">
+            <b>30%</b>al entregar
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">03</span>
+        <h2>Tamaños y plazos</h2>
+        <p class="lead">
+          Para que sepas desde hoy cuánto tarda tu proyecto. Estamos afinando los precios: mientras, te cotizamos sin
+          costo por WhatsApp.
+        </p>
+      </div>
+      <div class="desc">
+        <div>
+          <h3>Empieza por el descubrimiento</h3>
+          <p>Tres días hábiles de trabajo contigo. Si seguimos con el proyecto, su costo se descuenta del total.</p>
+        </div>
+        <div class="pr">
+          3 días <small>hábiles</small>
+        </div>
+      </div>
+      <div class="tams" id="tams">
+        {tams.map((t) => (
+          <div class:list={['tam', { top: t.top }]}>
+            {t.top && <span class="tag">El más común</span>}
+            <h3>{t.n}</h3>
+            <p class="para">{t.para}</p>
+            <div class="rango">{t.w}</div>
+            <div class="semanas">
+              <span class="esc" aria-hidden="true">
+                <i style={`left:${(t.s[0] / 6) * 100}%;width:${((t.s[1] - t.s[0]) / 6) * 100}%`} />
+              </span>
+              <span>Precio por confirmar</span>
+            </div>
+            <ul>
+              {t.ej.map((e) => (
+                <li>
+                  <svg>
+                    <use href="#ok" />
+                  </svg>
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="sop">
+        <h3>Soporte mensual</h3>
+        <div class="planes">
+          <div>
+            <b>Soporte</b>
+            <em>Precio por confirmar</em>
+            <p>Servidor, respaldos, monitoreo, actualizaciones de seguridad y corrección de errores.</p>
+          </div>
+          <div>
+            <b>Evolución</b>
+            <em>Precio por confirmar</em>
+            <p>Todo lo de Soporte, más mejoras y ajustes pequeños cada mes.</p>
+          </div>
+          <div>
+            <b>Plataforma</b>
+            <em>Precio por confirmar</em>
+            <p>Para sistemas grandes: atención prioritaria, más usuarios e integraciones.</p>
+          </div>
+        </div>
+      </div>
+      <p class="iva">
+        Precios en preparación. Escríbenos y te cotizamos tu proyecto en pesos mexicanos, más IVA, con factura.
+      </p>
+    </div>
+  </section>
+
+  <section id="casos">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">04</span>
+        <h2>Lo que ya construimos</h2>
+        <p class="lead">Un sistema grande hecho para un cliente, y nuestro primer producto propio en camino.</p>
+      </div>
+      <div class="casos">
+        <article class="caso c1">
+          <div class="vista" aria-hidden="true">
+            <div class="brw">
+              <div class="b">
+                <i></i>
+                <i></i>
+                <i></i>
+                <span>panel de publicación</span>
+              </div>
+              <div class="panel">
+                <div class="lat">
+                  <span class="on">Publicar</span>
+                  <span>Programadas</span>
+                  <span>Sitios</span>
+                  <span>Páginas</span>
+                  <span>Equipo</span>
+                </div>
+                <div class="cnt">
+                  <div class="kp">
+                    <div>
+                      <b>31</b>
+                      <small>sitios web</small>
+                    </div>
+                    <div>
+                      <b>31</b>
+                      <small>páginas de Facebook</small>
+                    </div>
+                    <div>
+                      <b>1</b>
+                      <small>solo panel</small>
+                    </div>
+                    <div>
+                      <b>6</b>
+                      <small>en cola</small>
+                    </div>
+                  </div>
+                  <div class="mini-barras">
+                    <i style="height:40%"></i>
+                    <i style="height:62%"></i>
+                    <i style="height:48%"></i>
+                    <i style="height:75%"></i>
+                    <i style="height:58%"></i>
+                    <i style="height:82%"></i>
+                    <i style="height:94%"></i>
+                  </div>
+                  <div class="fila">
+                    Resultados del torneo local <small>62 canales</small>
+                    <em>Publicada</em>
+                  </div>
+                  <div class="fila">
+                    Cierre de vialidad en avenida <small>18 canales</small>
+                    <em>Publicada</em>
+                  </div>
+                  <div class="fila">
+                    Agenda cultural del fin de semana <small>62 canales</small>
+                    <em class="p">Programada</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="txt">
+            <span class="eti">Aplicativo a medida · cliente confidencial</span>
+            <h3>Plataforma de publicación para un grupo de medios</h3>
+            <p>
+              Antes, cada nota se subía a mano sitio por sitio. Construimos un panel para escribirla una vez y
+              publicarla en 31 sitios web y 31 páginas de Facebook, con programación y cola de envíos.
+            </p>
+            <div class="hechos">
+              <span>Panel web</span>
+              <span>Publicación en 62 canales</span>
+              <span>Programación</span>
+              <span>Roles de equipo</span>
+            </div>
+            <p style="font-size:13px">Imagen ilustrativa con datos ficticios.</p>
+          </div>
+        </article>
+        <article class="caso qarta">
+          <div class="vista" aria-hidden="true">
+            <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges">
+              <path fill="#0A1A38" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" />
+              <path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" />
+              <path
+                fill="#0A1A38"
+                d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h3v2H8zM9 8h2v3H9zM12 9h2v2h-2zM14 12h3v2h-3zM8 13h2v2H8zM11 15h2v3h-2zM15 16h2v2h-2zM18 14h2v2h-2zM9 18h1v2H9zM12 12h1v1h-1zM1 9h3v2H1zM5 10h2v1H5z"
+              />
+              <circle cx="17.5" cy="17.5" r="1.5" fill="#FFC20D" />
+            </svg>
+          </div>
+          <div class="txt">
+            <span class="tag">Próximamente</span>
+            <h3>A la QaRta</h3>
+            <p>
+              Nuestro primer producto propio: menús digitales con código QR para restaurantes y cafeterías. Escaneamos
+              tu menú impreso y lo convertimos en uno digital, fácil de actualizar.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">05</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Por qué cobran el descubrimiento?</summary>
+          <p>
+            Porque es trabajo real: en tres días hábiles entendemos tu proceso, definimos qué va primero y te entregamos
+            un plan con precio y fecha cerrados. Si seguimos con el proyecto, su costo se descuenta del total. Si no, el
+            plan es tuyo.
+          </p>
+        </details>
+        <details>
+          <summary>¿El código y los datos son míos?</summary>
+          <p>
+            Sí. Al terminar de pagar, el código y la información son tuyos. Si un día quieres cambiar de proveedor, te
+            entregamos todo.
+          </p>
+        </details>
+        <details>
+          <summary>¿Hacen aplicaciones para Android y iPhone?</summary>
+          <p>
+            Hacemos aplicaciones web que funcionan en cualquier celular y computadora, y se pueden instalar en la
+            pantalla de inicio. Si tu proyecto necesita estar en las tiendas de apps, lo cotizamos aparte.
+          </p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda?</summary>
+          <p>
+            Un módulo, de 3 a 7 días hábiles. Un aplicativo completo, de 2 a 3 semanas. Una plataforma, de 4 a 6
+            semanas. Te damos la fecha exacta al terminar el descubrimiento.
+          </p>
+        </details>
+        <details>
+          <summary>¿Puedo empezar con algo pequeño?</summary>
+          <p>Sí, y lo recomendamos. Empezamos por el módulo que más tiempo te ahorra y crecemos desde ahí.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <p>
+            Depende del tamaño. Estamos afinando nuestros precios; mientras, escríbenos y te cotizamos tu proyecto sin
+            costo. Todos los precios son más IVA y emitimos factura.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="wrap">
+      <h2>¿Qué quieres dejar de hacer a mano?</h2>
+      <p class="lead">Cuéntanos tu idea y te decimos qué construiríamos primero, cuánto cuesta y cuándo queda.</p>
+      <a
+        class="btn btn-sol js-wa"
+        href="#"
+        data-msg="Hola, quiero platicar sobre una aplicación a medida con Signalpath."
+      >
+        <svg aria-hidden="true">
+          <use href="#wa" />
+        </svg>
+        Escribir por WhatsApp
+      </a>
+      <p class="t">
+        WhatsApp: <span class="js-num"></span>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarPortadaApps } from '../scripts/portada-apps';
+  import { iniciarAparicion } from '../scripts/movimiento';
+  iniciarPortadaApps();
+  iniciarAparicion([
+    '.sh',
+    '.bento > .tile',
+    '.paso',
+    '.cobro',
+    '.desc',
+    '.tam',
+    '.planes > div',
+    '.caso',
+    '.faq > details',
+    '.cierre .wrap > *',
+  ]);
+</script>

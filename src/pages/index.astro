@@ -1,0 +1,599 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/web.css';
+---
+
+<Base
+  titulo="Signalpath · De la idea a la solución"
+  descripcion="Signalpath, de la idea a la solución. Estudio de software en Ecatepec: sitios web, agendas en línea y aplicativos a medida. Sitios web que llenan tu agenda."
+  resumen="Sitio web de Signalpath (De la idea a la solución), un estudio de software y sitios web en Ecatepec. Muestra cómo trabaja en tarjetas tipo bento, paquetes con precio y plazo, trabajos anteriores y preguntas frecuentes, con contacto por WhatsApp. Diseño minimalista con toques editoriales y neobrutalistas en azul medianoche, azul polvo y amarillo girasol."
+  claseHtml="vb"
+  inicio="#inicio"
+  otra={{ href: 'aplicaciones.html', texto: 'Aplicaciones' }}
+  anclas={[
+    { href: '#como', texto: 'Cómo trabajamos' },
+    { href: '#paquetes', texto: 'Paquetes' },
+    { href: '#trabajo', texto: 'Trabajo' },
+    { href: '#preguntas', texto: 'Preguntas' },
+  ]}
+  waMsg="Hola, vi el sitio de Signalpath y quiero información."
+>
+  <div class="pin">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="kick">
+              <span>Estudio de software</span> en Ecatepec
+            </p>
+            <h1>
+              Sitios web que llenan tu <em>agenda.</em>
+            </h1>
+          </div>
+          <div>
+            <p class="lead">
+              Diseñamos y programamos sitios web, agendas en línea y aplicativos a medida para negocios que quieren más
+              clientes y menos trabajo a mano.
+            </p>
+            <div class="ctas">
+              <a class="btn btn-sol js-wa" href="#" data-msg="Hola, quiero platicar sobre un proyecto con Signalpath.">
+                <svg aria-hidden="true">
+                  <use href="#wa" />
+                </svg>
+                Platiquemos por WhatsApp
+              </a>
+              <a class="btn btn-line" href="#paquetes">
+                Ver paquetes
+              </a>
+            </div>
+            <p class="nota">Primera plática de 20 minutos sin costo. Precio y plazo desde el primer mensaje.</p>
+          </div>
+        </div>
+
+        <div class="art-pin">
+          <div
+            class="art"
+            role="img"
+            aria-label="Ejemplo de la ruta, de arriba hacia abajo: alguien te busca, encuentra tu sitio, aparta en tu agenda y la cita queda confirmada"
+          >
+            <svg class="s" viewBox="0 0 64 64" aria-hidden="true">
+              <path
+                d="M44 16 C44 8 20 6 20 18 C20 30 44 28 44 42 C44 56 20 54 20 46"
+                fill="none"
+                stroke="#ADC7E9"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray=".1 3"
+              />
+              <path
+                id="hs"
+                d="M44 16 C44 8 20 6 20 18 C20 30 44 28 44 42 C44 56 20 54 20 46"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                pathLength="1"
+                stroke-dasharray="1 2"
+                stroke-dashoffset="0"
+              />
+              <circle cx="44" cy="16" r="2.6" fill="#0A1A38" stroke="#fff" stroke-width="1.4" />
+              <circle id="hn" cx="20" cy="46" r="3.6" fill="#FFC20D" />
+            </svg>
+            <div class="stop s1">
+              <small>1 · Te buscan</small>"dentista cerca de mí"<div class="bar"></div>
+              <div class="bar b2"></div>
+            </div>
+            <div class="stop s2">
+              <small>2 · Encuentran tu sitio</small>Servicios, precios, ubicación y reseñas
+            </div>
+            <div class="stop s3">
+              <small>3 · Apartan en tu agenda</small>Jueves
+              <div class="slots">
+                <i>10:00</i>
+                <i class="on">11:00</i>
+                <i>12:30</i>
+              </div>
+            </div>
+            <div class="stop s4">
+              <small>4 · Cita confirmada</small>Te llega aviso por WhatsApp
+            </div>
+            <span class="pista-h" aria-hidden="true">
+              Baja para recorrer la ruta ↓
+            </span>
+            <span class="ej">Ejemplo ilustrativo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">01</span>
+        <h2>Cómo trabajamos</h2>
+        <p class="lead">
+          De tu idea a algo que funciona, en cuatro pasos y con precio y fecha de entrega antes de empezar.
+        </p>
+      </div>
+      <div class="bento">
+        <div class="tile wide">
+          <div class="ic">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#FFC20D"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z" />
+            </svg>
+          </div>
+          <span class="paso-n">Paso 1</span>
+          <h3>Platicamos de tu idea</h3>
+          <p>
+            20 minutos por WhatsApp o en persona, sin costo. Nos cuentas qué quieres lograr y te decimos qué
+            construiríamos, cuánto cuesta y cuándo queda.
+          </p>
+          <div class="mini">
+            <span>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Sitios web a medida
+            </span>
+            <span>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Agendas en línea y automatización
+            </span>
+            <span>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Aplicativos y sistemas internos
+            </span>
+          </div>
+          <a
+            class="btn btn-sol js-wa"
+            href="#"
+            data-msg="Hola, quiero platicar sobre una idea con Signalpath."
+            style="align-self:flex-start;margin-top:14px"
+          >
+            <svg aria-hidden="true">
+              <use href="#wa" />
+            </svg>
+            Empezar la plática
+          </a>
+        </div>
+        <div class="tile">
+          <span class="paso-n">Paso 2</span>
+          <h3>Ves tu diseño antes de pagar</h3>
+          <p>
+            Te enseñamos la portada o la pantalla principal ya con tu nombre, para que decidas con algo real en la mano.
+          </p>
+        </div>
+        <div class="tile stat">
+          <span class="big">5 a 7</span>
+          <p>días hábiles para entregar un sitio web.</p>
+        </div>
+        <div class="tile">
+          <span class="paso-n">Paso 3</span>
+          <h3>Lo construimos</h3>
+          <p>Diseñamos, escribimos y programamos. Tú apruebas en cada avance.</p>
+        </div>
+        <div class="tile">
+          <span class="paso-n">Paso 4</span>
+          <h3>Lo lanzamos y acompañamos</h3>
+          <p>Lo publicamos, lo damos de alta en Google y te damos mantenimiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paquetes">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">02</span>
+        <h2>Paquetes con precio y plazo</h2>
+        <p class="lead">Pago único o mensualidades. Si tu proyecto no cabe aquí, lo cotizamos aparte.</p>
+      </div>
+      <div class="paqs">
+        <div class="paq">
+          <h3>Señal</h3>
+          <p class="para">Para el consultorio con buenas reseñas pero sin sitio, o con uno viejo.</p>
+          <div class="precio">
+            $8,900 <small>pago único</small>
+          </div>
+          <p class="alt">o $890 al mes por 12 meses</p>
+          <ul>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Sitio de hasta 7 secciones, diseño a medida
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Textos base y SEO local
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Perfil de Google Business optimizado
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              WhatsApp, formulario y analítica
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Dominio y hosting el primer año
+            </li>
+          </ul>
+          <p class="plazo">Listo en 5 a 7 días hábiles</p>
+          <a class="btn btn-line js-wa" href="#" data-msg="Hola, me interesa el paquete Señal.">
+            Quiero Señal
+          </a>
+        </div>
+        <div class="paq top">
+          <span class="tag">Recomendado</span>
+          <h3>Ruta</h3>
+          <p class="para">Para la clínica que quiere llenar su agenda sin tener que contestar WhatsApp todo el día.</p>
+          <div class="precio">
+            $1,490 <small>al mes, 12 meses</small>
+          </div>
+          <p class="alt">Sin pago inicial. O $14,900 + $690 al mes.</p>
+          <ul>
+            <li>
+              <svg style="color:var(--sol)">
+                <use href="#ok" />
+              </svg>
+              Todo lo de Señal, hasta 10 secciones
+            </li>
+            <li>
+              <svg style="color:var(--sol)">
+                <use href="#ok" />
+              </svg>
+              Agenda en línea propia
+            </li>
+            <li>
+              <svg style="color:var(--sol)">
+                <use href="#ok" />
+              </svg>
+              Recordatorios automáticos de cita
+            </li>
+            <li>
+              <svg style="color:var(--sol)">
+                <use href="#ok" />
+              </svg>
+              Panel de pacientes nuevos y reporte mensual
+            </li>
+            <li>
+              <svg style="color:var(--sol)">
+                <use href="#ok" />
+              </svg>
+              Una página extra para campañas
+            </li>
+          </ul>
+          <p class="plazo">Listo en 2 semanas</p>
+          <a class="btn btn-sol js-wa" href="#" data-msg="Hola, me interesa el paquete Ruta.">
+            <svg aria-hidden="true">
+              <use href="#wa" />
+            </svg>
+            Quiero Ruta
+          </a>
+        </div>
+        <div class="paq">
+          <h3>Frecuencia</h3>
+          <p class="para">
+            Para el negocio con un proceso en Excel o papel: portal de pacientes, expediente ligero, varias sedes,
+            tablero interno.
+          </p>
+          <div class="precio">Desde $15,000</div>
+          <p class="alt">Módulo desde $15,000. Aplicativo completo desde $45,000.</p>
+          <ul>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Sesión para entender tu proceso
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Prototipo que puedes probar
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Aplicativo funcionando en producción
+            </li>
+            <li>
+              <svg>
+                <use href="#ok" />
+              </svg>
+              Capacitación para tu equipo
+            </li>
+          </ul>
+          <p class="plazo">De 4 a 6 semanas, bajo cotización</p>
+          <a class="btn btn-line js-wa" href="#" data-msg="Hola, quiero cotizar un aplicativo a medida.">
+            Cotizar
+          </a>
+          <a class="link-apps" href="aplicaciones.html">
+            Ver aplicaciones a medida →
+          </a>
+        </div>
+      </div>
+      <p class="iva">Precios en pesos mexicanos, más IVA.</p>
+      <div class="fund">
+        <div>
+          <h3>Clínica fundadora: 5 lugares</h3>
+          <p>
+            Las primeras 5 clínicas reciben el primer mes gratis en Ruta, o 15% de descuento en pago único, a cambio de
+            un testimonio y permiso para mostrar su caso.
+          </p>
+        </div>
+        <a class="btn js-wa" href="#" data-msg="Hola, quiero uno de los lugares de clínica fundadora.">
+          Apartar mi lugar
+        </a>
+      </div>
+      <div class="mant">
+        <div>
+          <b>Mantenimiento Base · $690 al mes</b>
+          <p>Hosting, certificado de seguridad, respaldos, actualizaciones y hasta 3 cambios pequeños al mes.</p>
+        </div>
+        <div>
+          <b>Mantenimiento Crecimiento · $1,990 al mes</b>
+          <p>
+            Lo anterior, más un artículo de blog al mes, ajustes de SEO local, publicaciones en Google y reporte de
+            visitas y citas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajo">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">03</span>
+        <h2>Lo que ya construimos</h2>
+        <p class="lead">De un sitio profesional a una plataforma que publica en 62 canales.</p>
+      </div>
+      <div class="ring" role="region" aria-roledescription="carrusel" aria-label="Trabajos">
+        <div class="orbit">
+          <article class="caso c1" data-n="Plataforma de medios">
+            <div class="vista" aria-hidden="true">
+              <div class="brw">
+                <div class="b">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <span>plataforma de publicación</span>
+                </div>
+                <div class="panel">
+                  <div class="lat">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </div>
+                  <div class="cnt">
+                    <div class="kp">
+                      <div>
+                        <b>31</b>
+                        <small>sitios web</small>
+                      </div>
+                      <div>
+                        <b>31</b>
+                        <small>páginas de Facebook</small>
+                      </div>
+                      <div>
+                        <b>1</b>
+                        <small>solo panel</small>
+                      </div>
+                    </div>
+                    <div class="fila">
+                      Nota: Resultados del torneo local<em>Publicada</em>
+                    </div>
+                    <div class="fila">
+                      Nota: Cierre de vialidad en avenida<em>Publicada</em>
+                    </div>
+                    <div class="fila">
+                      Nota: Agenda cultural del fin de semana<em class="p">Programada</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="txt">
+              <span class="eti">Aplicativo a medida · cliente confidencial</span>
+              <h3>Plataforma de publicación para un grupo de medios</h3>
+              <p>
+                Un solo panel para publicar en 31 sitios web y 31 páginas de Facebook a la vez, en lugar de entrar a
+                cada uno. Imagen ilustrativa con datos ficticios.
+              </p>
+            </div>
+          </article>
+          <article class="caso" data-n="Abogado inmobiliario">
+            <div class="vista" aria-hidden="true">
+              <div class="brw">
+                <div class="b">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <span>carlospimentel.com.mx</span>
+                </div>
+                <div class="abog">
+                  <div class="n">ABOGADO INMOBILIARIO · ECATEPEC</div>
+                  <div class="h">Asesoría legal inmobiliaria en Ecatepec</div>
+                  <div class="t">Servicios, experiencia y contacto directo.</div>
+                  <span class="bb">Contactar</span>
+                </div>
+              </div>
+            </div>
+            <div class="txt">
+              <span class="eti">Sitio web profesional</span>
+              <h3>Despacho de abogado inmobiliario</h3>
+              <p>
+                Sitio para un abogado de Ecatepec que presenta sus servicios y lleva a los clientes a contactarlo. Vista
+                representada.
+              </p>
+              <a class="link" href="https://carlospimentel.com.mx/" target="_blank" rel="noopener">
+                Ver el sitio en vivo →
+              </a>
+            </div>
+          </article>
+          <article class="caso qarta" data-n="A la QaRta">
+            <div class="vista" aria-hidden="true">
+              <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges">
+                <path fill="#0A1A38" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" />
+                <path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z" />
+                <path
+                  fill="#0A1A38"
+                  d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h3v2H8zM9 8h2v3H9zM12 9h2v2h-2zM14 12h3v2h-3zM8 13h2v2H8zM11 15h2v3h-2zM15 16h2v2h-2zM18 14h2v2h-2zM9 18h1v2H9zM12 12h1v1h-1zM1 9h3v2H1zM5 10h2v1H5z"
+                />
+                <circle cx="17.5" cy="17.5" r="1.5" fill="#FFC20D" />
+              </svg>
+            </div>
+            <div class="txt">
+              <span class="tag">Próximamente</span>
+              <h3>A la QaRta</h3>
+              <p>
+                Nuestro primer producto propio: menús digitales con código QR para restaurantes y cafeterías. Escaneamos
+                tu menú impreso y lo convertimos en uno digital, fácil de actualizar.
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="ctl">
+          <button type="button" class="nav-b" id="prev" aria-label="Trabajo anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15 5l-7 7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="dots" id="dots"></div>
+          <button type="button" class="nav-b" id="next" aria-label="Trabajo siguiente">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 5l7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="pausa" id="pausa" aria-pressed="false">
+          Pausar giro
+        </button>
+        <p class="sr" aria-live="polite" id="vivo"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="sh">
+        <span class="num">04</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Solo trabajan con clínicas?</summary>
+          <p>
+            No. Somos un estudio de software y hacemos sitios y aplicativos para cualquier negocio. Empezamos con
+            clínicas y consultorios porque ahí el sitio y la agenda tienen un efecto directo en los pacientes nuevos.
+          </p>
+        </details>
+        <details>
+          <summary>¿El sitio es mío?</summary>
+          <p>
+            Sí. El dominio queda a tu nombre y el sitio es tuyo. En un directorio médico compites con otros doctores en
+            la misma página; en tu sitio, no.
+          </p>
+        </details>
+        <details>
+          <summary>¿Puedo pagar en mensualidades?</summary>
+          <p>
+            Sí. Señal en 12 mensualidades de $890 y Ruta en 12 mensualidades de $1,490 sin pago inicial. De contado es
+            50% al iniciar y 50% al entregar.
+          </p>
+        </details>
+        <details>
+          <summary>¿Qué necesito darles?</summary>
+          <p>
+            Tu logo si tienes, fotos, servicios, horarios y ubicación. Si te faltan fotos o textos, te ayudamos a
+            prepararlos.
+          </p>
+        </details>
+        <details>
+          <summary>¿Los precios incluyen IVA?</summary>
+          <p>No, todos los precios son más IVA. Emitimos factura.</p>
+        </details>
+        <details>
+          <summary>¿Y si después quiero cambios?</summary>
+          <p>
+            Con el mantenimiento Base tienes hasta 3 cambios pequeños al mes. Los cambios grandes se cotizan antes de
+            hacerlos.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="wrap">
+      <h2>¿Platicamos de tu proyecto?</h2>
+      <p class="lead">Escríbenos y en 20 minutos te decimos qué haríamos, cuánto cuesta y cuándo queda.</p>
+      <a class="btn btn-sol js-wa" href="#" data-msg="Hola, quiero platicar sobre un proyecto con Signalpath.">
+        <svg aria-hidden="true">
+          <use href="#wa" />
+        </svg>
+        Escribir por WhatsApp
+      </a>
+      <p class="t">
+        WhatsApp: <span class="js-num"></span>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarCarrusel } from '../scripts/carrusel';
+  import { iniciarPortadaWeb } from '../scripts/portada-web';
+  import { iniciarAparicion } from '../scripts/movimiento';
+  iniciarCarrusel();
+  iniciarAparicion([
+    '.sh',
+    '.bento > .tile',
+    '.paqs > .paq',
+    '.fund',
+    '.mant > div',
+    '.faq > details',
+    '.cierre .wrap > *',
+  ]);
+  iniciarPortadaWeb();
+</script>

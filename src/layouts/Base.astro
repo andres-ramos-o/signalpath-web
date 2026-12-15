@@ -1,0 +1,61 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '../styles/shared.css';
+import Iconos from '../components/Iconos.astro';
+import Ruta from '../components/Ruta.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import Flotante from '../components/Flotante.astro';
+
+interface Enlace {
+  href: string;
+  texto: string;
+}
+interface Props {
+  titulo: string;
+  descripcion: string;
+  resumen: string;
+  claseHtml?: string;
+  inicio: string;
+  otra: Enlace;
+  anclas: Enlace[];
+  waMsg: string;
+}
+const { titulo, descripcion, resumen, claseHtml, inicio, otra, anclas, waMsg } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-MX" class={claseHtml}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="claude:search" content={resumen} />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} />
+  </head>
+  <body>
+    <Iconos />
+    <Ruta />
+    <Encabezado inicio={inicio} otra={otra} anclas={anclas} waMsg={waMsg} />
+    <main>
+      <slot />
+    </main>
+    <Pie inicio={inicio} />
+    <Flotante waMsg={waMsg} />
+    <script>
+      import { iniciarWhatsApp } from '../scripts/whatsapp';
+      import { iniciarRuta } from '../scripts/ruta';
+      import { iniciarFlotante } from '../scripts/flotante';
+      iniciarWhatsApp();
+      iniciarRuta();
+      iniciarFlotante();
+    </script>
+  </body>
+</html>
