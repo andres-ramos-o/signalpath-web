@@ -9,5 +9,11 @@ export default defineConfig({
   base: '/signalpath-web',
   // aplicaciones.html en lugar de aplicaciones/, para no romper enlaces ya compartidos
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (pagina) => !pagina.includes('/404'),
+      // mismas direcciones que la URL canónica: aplicaciones.html, no aplicaciones
+      serialize: (item) => ({ ...item, url: item.url.endsWith('/') ? item.url : `${item.url}.html` }),
+    }),
+  ],
 });
