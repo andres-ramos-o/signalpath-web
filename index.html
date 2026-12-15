@@ -295,6 +295,13 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
 }
 .flota{transition:opacity .3s,transform .3s}
 .flota.oculta{opacity:0;transform:translateY(14px);pointer-events:none}
+.art-pin{display:grid}
+/* celular: el recuadro de la ruta se queda fijo mientras se dibuja la S */
+@media(max-width:920px) and (min-height:560px){
+  .anim .art-pin{height:calc(var(--ah,0px) + 520px);align-content:start}
+  .anim .art-pin .art{position:sticky;top:calc(68px + max(16px,(100svh - 68px - var(--ah,0px)) / 2 - 10px))}
+}
+@media(max-width:360px){header .logo{font-size:19px;gap:7px}header .logo svg{width:30px;height:30px}header nav a{font-size:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -341,6 +348,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
       </div>
     </div>
 
+    <div class="art-pin">
     <div class="art" role="img" aria-label="Ejemplo de la ruta, de arriba hacia abajo: alguien te busca, encuentra tu sitio, aparta en tu agenda y la cita queda confirmada">
       <svg class="s" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M44 16 C44 8 20 6 20 18 C20 30 44 28 44 42 C44 56 20 54 20 46" fill="none" stroke="#ADC7E9" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 3"/>
@@ -392,6 +400,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
         <h3>Lo lanzamos y acompañamos</h3>
         <p>Lo publicamos, lo damos de alta en Google y te damos mantenimiento.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -658,6 +667,11 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
       if (getComputedStyle(heroSec).position === 'sticky') {
         const viaje = pin.offsetHeight - (innerHeight - 68);
         p = viaje > 0 ? (scrollY - pin.offsetTop + 68) / (viaje * 0.8) : 1;
+      } else if (getComputedStyle(art).position === 'sticky') {
+        const ap = art.parentElement.getBoundingClientRect();
+        const top = parseFloat(getComputedStyle(art).top) || 68;
+        const viaje = ap.height - art.offsetHeight;
+        p = viaje > 0 ? (top - ap.top) / (viaje * 0.85) : 1;
       } else {
         const r = art.getBoundingClientRect();
         const ini = Math.max(0, r.top + scrollY - innerHeight * 0.8);
@@ -669,14 +683,15 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
       art.classList.toggle('meta', p >= .97);
     };
     addEventListener('scroll', () => { if (!hpend) { hpend = true; requestAnimationFrame(hero); } }, { passive: true });
-    addEventListener('resize', hero);
-    hero();
+    const alto = () => art.parentElement.style.setProperty('--ah', art.offsetHeight + 'px');
+    addEventListener('resize', () => { alto(); hero(); });
+    alto(); hero();
   }
   for (const s of document.querySelectorAll('.js-num')) s.textContent = WA.slice(2).replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3');
 
 }
   // botón flotante: aparece al pasar la portada
-  (() => { const fl = document.querySelector('.flota'); const v = () => fl.classList.toggle('oculta', scrollY < innerHeight * .7); addEventListener('scroll', v, { passive: true }); v(); })();
+  (() => { const fl = document.querySelector('.flota'); const pin = document.querySelector('.pin'); const v = () => fl.classList.toggle('oculta', pin ? pin.getBoundingClientRect().bottom > innerHeight * .35 : scrollY < innerHeight * .7); addEventListener('scroll', v, { passive: true }); v(); })();
 </script>
 </body>
 </html>

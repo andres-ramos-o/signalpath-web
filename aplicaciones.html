@@ -237,7 +237,21 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
 @media(prefers-reduced-motion:reduce){.ruta .fin{transition:none}}
 .flota{transition:opacity .3s,transform .3s}
 .flota.oculta{opacity:0;transform:translateY(14px);pointer-events:none}
-@media(max-width:920px){.anim .hero h1 .l2.oculta{opacity:1;transform:none}}
+/* celular: la portada se queda fija mientras se juntan las capas */
+@media(max-width:920px) and (min-height:640px){
+  .anim .pin{height:calc(100svh + 760px)}
+  .anim .pin .hero{position:sticky;top:68px;min-height:calc(100svh - 68px);display:flex;align-items:center;padding:14px 0}
+  .anim .pin .hero .wrap{width:100%;gap:10px}
+  .anim .pin .iso{max-height:calc(100svh - 470px);min-height:150px;margin-bottom:0}
+  .anim .pin .kick{margin-bottom:10px;font-size:13px}
+  .anim .pin .hero h1{font-size:clamp(36px,11vw,46px)}
+  .anim .pin .hero .lead{margin:12px 0 16px;font-size:16px}
+  .anim .pin .hero .btn{min-height:50px;font-size:17px;padding:10px 22px;box-shadow:5px 5px 0 var(--navy)}
+  .anim .pin .avance{margin-top:10px}
+  .anim .pin .avance a{display:none}
+}
+@media(max-width:920px) and (max-height:639px){.anim .hero h1 .l2.oculta{opacity:1;transform:none}}
+@media(max-width:360px){header .logo{font-size:19px;gap:7px}header .logo svg{width:30px;height:30px}header nav a{font-size:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -572,7 +586,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
     traza(); avance();
   })();
   // botón flotante: aparece al pasar la portada
-  (() => { const fl = document.querySelector('.flota'); const v = () => fl.classList.toggle('oculta', scrollY < innerHeight * .7); addEventListener('scroll', v, { passive: true }); v(); })();
+  (() => { const fl = document.querySelector('.flota'); const pin = document.querySelector('.pin'); const v = () => fl.classList.toggle('oculta', pin ? pin.getBoundingClientRect().bottom > innerHeight * .35 : scrollY < innerHeight * .7); addEventListener('scroll', v, { passive: true }); v(); })();
 </script>
 </body>
 </html>
