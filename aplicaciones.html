@@ -223,6 +223,18 @@ footer a.otro{color:#fff;font-weight:600;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.anim .rv{opacity:1;transform:none;transition:none}.hero h1 .l2,.iso *{transition:none!important}}
 nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:2px;text-underline-offset:7px}
 @media(max-width:900px){header nav{display:flex}header nav a:not(.ap){display:none}}
+.ruta{position:fixed;left:14px;top:96px;bottom:28px;width:30px;z-index:15;pointer-events:none;display:none}
+.ruta svg{position:absolute;left:0;top:14px;width:30px;height:calc(100% - 34px);overflow:visible}
+.ruta .halo{stroke:#fff;stroke-width:8}
+.ruta .pista{stroke:var(--polvo);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+.ruta .hecho{stroke:var(--navy);stroke-width:4;stroke-linecap:round}
+.ruta .ini,.ruta .fin{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%}
+.ruta .ini{top:0;width:18px;height:18px;background:#fff;border:4px solid var(--navy)}
+.ruta .fin{bottom:0;width:22px;height:22px;background:var(--polvo);border:3px solid #fff;transition:background .3s,transform .3s}
+.ruta.meta .fin{background:var(--sol);transform:translateX(-50%) scale(1.25)}
+.progreso{position:fixed;left:0;top:68px;height:4px;width:100%;z-index:19;background:var(--sol);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@media(min-width:1300px){.ruta{display:block}.progreso{display:none}}
+@media(prefers-reduced-motion:reduce){.ruta .fin{transition:none}}
 </style>
 </head>
 <body>
@@ -233,6 +245,9 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
   <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="fl" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
+
+<div class="ruta" aria-hidden="true"><span class="ini"></span><svg id="rs"><path class="halo" fill="none"/><path class="pista" fill="none"/><path id="rh" class="hecho" fill="none"/></svg><span class="fin"></span></div>
+<div class="progreso" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
@@ -527,6 +542,32 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
     els.forEach(el => io.observe(el));
   }
 }
+  // ---- línea de ruta lateral (igual que en la página Web) ----
+  (() => {
+    const rs = document.getElementById('rs'), rh = document.getElementById('rh'), ruta = document.querySelector('.ruta'), barra = document.querySelector('.progreso');
+    let pend = false, largo = 0;
+    const traza = () => {
+      const H = rs.clientHeight || 0;
+      if (!H) return;
+      const y = f => (H * f).toFixed(1);
+      const d = `M15 0 C27 ${y(.1)},3 ${y(.23)},15 ${y(.33)} S27 ${y(.56)},15 ${y(.66)} S3 ${y(.9)},15 ${H}`;
+      rs.setAttribute('viewBox', `0 0 30 ${H}`);
+      for (const p of rs.querySelectorAll('path')) p.setAttribute('d', d);
+      largo = rh.getTotalLength();
+      rh.style.strokeDasharray = largo + ' ' + largo;
+    };
+    const avance = () => {
+      pend = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+      if (largo) rh.style.strokeDashoffset = (largo * (1 - p)).toFixed(1);
+      barra.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      ruta.classList.toggle('meta', p > 0.985);
+    };
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(avance); } }, { passive: true });
+    addEventListener('resize', () => { traza(); avance(); });
+    traza(); avance();
+  })();
 </script>
 </body>
 </html>
