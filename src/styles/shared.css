@@ -1,0 +1,15 @@
+/* Piezas compartidas por todas las páginas: ruta lateral, barra de avance y botón flotante */
+.ruta{position:fixed;left:14px;top:96px;bottom:28px;width:30px;z-index:15;pointer-events:none;display:none}
+.ruta svg{position:absolute;left:0;top:14px;width:30px;height:calc(100% - 34px);overflow:visible}
+.ruta .halo{stroke:#fff;stroke-width:8}
+.ruta .pista{stroke:var(--polvo);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+.ruta .hecho{stroke:var(--navy);stroke-width:4;stroke-linecap:round}
+.ruta .ini,.ruta .fin{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%}
+.ruta .ini{top:0;width:18px;height:18px;background:#fff;border:4px solid var(--navy)}
+.ruta .fin{bottom:0;width:22px;height:22px;background:var(--polvo);border:3px solid #fff;transition:background .3s,transform .3s}
+.ruta.meta .fin{background:var(--sol);transform:translateX(-50%) scale(1.25)}
+.progreso{position:fixed;left:0;top:68px;height:4px;width:100%;z-index:19;background:var(--sol);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@media(min-width:1300px){.ruta{display:block}.progreso{display:none}}
+@media(prefers-reduced-motion:reduce){.ruta .fin{transition:none}}
+.flota{transition:opacity .3s,transform .3s}
+.flota.oculta{opacity:0;transform:translateY(14px);pointer-events:none}
