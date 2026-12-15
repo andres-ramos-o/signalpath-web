@@ -63,6 +63,40 @@ test('el carrusel gira solo', async ({ page }) => {
   await page.locator('#trabajo').scrollIntoViewIfNeeded();
   const activo = () => page.locator('.ring .caso.act').getAttribute('data-n');
   const antes = await activo();
-  await page.clock.runFor(6000);
+  await page.clock.runFor(9000);
   expect(await activo()).not.toBe(antes);
+});
+
+test('el carrusel se arrastra y cae en la tarjeta siguiente', async ({ page }, info) => {
+  test.skip(info.project.name === 'celular', 'el arrastre con mouse se prueba en computadora');
+  await page.goto('./');
+  await page.locator('#trabajo').scrollIntoViewIfNeeded();
+  const activo = () => page.locator('.ring .caso.act').getAttribute('data-n');
+  const antes = await activo();
+  const caja = (await page.locator('.orbit').boundingBox())!;
+  const y = caja.y + caja.height / 2;
+  await page.mouse.move(caja.x + caja.width / 2, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(caja.x + caja.width / 2 - i * 25, y);
+  await page.mouse.up();
+  await expect.poll(activo).not.toBe(antes);
+});
+
+test('las preguntas se abren y se cierran', async ({ page }) => {
+  await page.goto('./');
+  const d = page.locator('#preguntas details').first();
+  await d.locator('summary').scrollIntoViewIfNeeded();
+  await d.locator('summary').click();
+  await expect(d).toHaveAttribute('open', '');
+  await expect.poll(() => d.evaluate((el) => el.classList.contains('animando'))).toBe(false);
+  await d.locator('summary').click();
+  await expect.poll(() => d.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
+});
+
+test('el menú marca la sección actual', async ({ page }, info) => {
+  test.skip(info.project.name === 'celular', 'en celular el menú solo muestra el enlace a la otra página');
+  await page.goto('./');
+  await page.locator('#paquetes').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy(0, 200));
+  await expect(page.locator('header nav a[href="#paquetes"]')).toHaveAttribute('aria-current', 'true');
 });

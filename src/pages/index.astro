@@ -579,21 +579,20 @@ import '../styles/web.css';
       </p>
     </div>
   </section>
+  <script>
+    import { iniciarCarrusel } from '../scripts/carrusel';
+    import { iniciarPortadaWeb } from '../scripts/portada-web';
+    import { iniciarAparicion } from '../scripts/movimiento';
+    iniciarCarrusel();
+    iniciarAparicion([
+      '.sh',
+      '.bento > .tile',
+      '.paqs > .paq',
+      '.fund',
+      '.mant > div',
+      '.faq > details',
+      '.cierre .wrap > *',
+    ]);
+    iniciarPortadaWeb();
+  </script>
 </Base>
-
-<script>
-  import { iniciarCarrusel } from '../scripts/carrusel';
-  import { iniciarPortadaWeb } from '../scripts/portada-web';
-  import { iniciarAparicion } from '../scripts/movimiento';
-  iniciarCarrusel();
-  iniciarAparicion([
-    '.sh',
-    '.bento > .tile',
-    '.paqs > .paq',
-    '.fund',
-    '.mant > div',
-    '.faq > details',
-    '.cierre .wrap > *',
-  ]);
-  iniciarPortadaWeb();
-</script>

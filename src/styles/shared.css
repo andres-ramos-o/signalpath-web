@@ -13,3 +13,24 @@
 @media(prefers-reduced-motion:reduce){.ruta .fin{transition:none}}
 .flota{transition:opacity .3s,transform .3s}
 .flota.oculta{opacity:0;transform:translateY(14px);pointer-events:none}
+
+/* Encabezado translúcido: el contenido pasa por debajo (material, no franja opaca) */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body > header{background:rgba(10,26,56,.9);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+}
+@media (prefers-reduced-transparency: reduce){body > header{background:#0A1A38;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Preguntas: el contenido se anima con GSAP; aquí solo se evita el salto de la animación */
+details.animando{overflow:hidden}
+
+/* Reducir movimiento: en lugar de deslizar, los bloques solo aparecen con un fundido corto */
+.suave .rv{opacity:0;transition:opacity .35s ease}
+.suave .rv.in{opacity:1}
+
+/* Más contraste del sistema: textos más oscuros y bordes definidos */
+@media (prefers-contrast: more){
+  html:root{--piz:#26304A;--linea:#0A1A38}
+  body > header{background:#0A1A38;-webkit-backdrop-filter:none;backdrop-filter:none}
+  details,.tile,.paq,.tam,.caso,.planes > div,.desc,.cobro{outline:2px solid #0A1A38;outline-offset:-2px}
+  nav a{color:#fff}
+}
