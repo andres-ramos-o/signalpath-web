@@ -106,13 +106,15 @@ test.describe('compartir y buscadores', () => {
     { ruta: './', imagen: 'og/web.png' },
     { ruta: 'aplicaciones.html', imagen: 'og/aplicaciones.png' },
   ]) {
-    test(`${p.ruta} tiene tarjeta para compartir y URL canónica`, async ({ page, request }) => {
+    test(`${p.ruta} tiene tarjeta para compartir y no se indexa todavía`, async ({ page, request }) => {
       await page.goto(p.ruta);
       const og = await page.locator('meta[property="og:image"]').getAttribute('content');
       expect(og).toMatch(new RegExp(`^https://.+/${p.imagen.replace('.', '\\.')}$`));
       await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
-      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      // INDEXAR = false hasta tener dominio propio
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
       // la imagen existe en el sitio compilado
       const local = await request.get(p.imagen);
       expect(local.status()).toBe(200);
@@ -128,9 +130,12 @@ test.describe('compartir y buscadores', () => {
     expect(datos.telephone).toContain('55 1861 2602');
   });
 
-  test('robots.txt apunta al sitemap', async ({ request }) => {
+  test('robots.txt deja rastrear pero no anuncia el sitemap mientras no se indexa', async ({ request }) => {
     const r = await request.get('robots.txt');
-    expect(await r.text()).toMatch(/Sitemap: https:\/\/.+\/sitemap-index\.xml/);
+    const texto = await r.text();
+    expect(texto).toContain('Allow: /');
+    expect(texto).not.toContain('Disallow');
+    expect(texto).not.toContain('Sitemap:');
   });
 
   test('una ruta que no existe muestra la página 404 con salida al inicio', async ({ page }) => {

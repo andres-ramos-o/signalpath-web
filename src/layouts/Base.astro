@@ -13,7 +13,7 @@ import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import Flotante from '../components/Flotante.astro';
 import Analitica from '../components/Analitica.astro';
-import { NEGOCIO, WHATSAPP } from '../config';
+import { INDEXAR, NEGOCIO, WHATSAPP } from '../config';
 
 interface Enlace {
   href: string;
@@ -89,7 +89,7 @@ const negocio = {
     <title>{titulo}</title>
     <meta name="claude:search" content={resumen} />
     <meta name="description" content={descripcion} />
-    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    {indexar && INDEXAR ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0A1A38" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />

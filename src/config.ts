@@ -14,6 +14,13 @@ export const NEGOCIO = {
 };
 
 /**
+ * Indexación en buscadores. Apagada a propósito mientras el sitio vive en
+ * github.io: se enciende (true) cuando tengamos dominio propio y hosting final.
+ * Apagada pone noindex en todas las páginas y quita el sitemap de robots.txt.
+ */
+export const INDEXAR = false;
+
+/**
  * Analítica sin cookies. Mientras `proveedor` sea null no se carga nada.
  * - umami: id = Website ID de Umami Cloud
  * - plausible: id = dominio registrado en Plausible
