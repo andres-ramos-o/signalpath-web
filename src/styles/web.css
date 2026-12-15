@@ -219,8 +219,10 @@ footer .logo svg{width:28px;height:28px}
 
 /* carrusel circular de trabajos */
 .ring{position:relative;overflow-x:clip;padding-bottom:8px}
-.orbit{position:relative;height:500px;perspective:1600px;transform-style:preserve-3d;touch-action:pan-y}
-.ring .caso{position:absolute;left:50%;top:10px;width:min(680px,86%);height:450px;transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .6s,filter .6s;will-change:transform;cursor:pointer;box-shadow:0 18px 40px rgba(10,26,56,.14)}
+.orbit{position:relative;height:500px;perspective:1600px;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.orbit.arrastrando,.orbit.arrastrando .caso{cursor:grabbing}
+.orbit img{-webkit-user-drag:none}
+.ring .caso{position:absolute;left:50%;top:10px;width:min(680px,86%);height:450px;will-change:transform;cursor:pointer;box-shadow:0 18px 40px rgba(10,26,56,.14)}
 .ring .caso.act{cursor:default}
 .ring .caso:not(.act) *{pointer-events:none}
 .ring .caso.qarta{flex-direction:column;grid-column:auto}
@@ -236,8 +238,7 @@ footer .logo svg{width:28px;height:28px}
 .dots button[aria-current=true]{background:var(--navy);color:#fff}
 .pausa{display:block;margin:12px auto 0;background:none;border:0;font:500 13px Inter,sans-serif;color:var(--piz);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:700px){.orbit{height:560px}.ring .caso{width:86%;height:540px}.dots{gap:4px}.dots button{font-size:0;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border-width:2px;background-clip:content-box;padding:7px}.dots button[aria-current=true]{background-color:var(--navy)}.ring .caso .vista,.ring .caso.qarta .vista{height:220px}}
-@media(prefers-reduced-motion:reduce){.ring .caso{transition:none}}
+@media(max-width:700px){.orbit{height:560px}.ring .caso{width:86%;height:540px}.dots{gap:0}.dots button{position:relative;font-size:0;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;border-radius:50%}.dots button:after{content:"";position:absolute;inset:9px;border:2px solid var(--navy);border-radius:50%;background:#fff}.dots button[aria-current=true]{background:none}.dots button[aria-current=true]:after{background:var(--navy)}.ring .caso .vista,.ring .caso.qarta .vista{height:220px}}
 /* portada fijada (scroll pinning) solo en pantallas grandes */
 @media(min-width:921px) and (min-height:600px){
   .anim .pin .hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:28px 0 44px}
@@ -250,9 +251,9 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
 /* ===== animaciones ===== */
 .anim .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .anim .rv.in{opacity:1;transform:none}
-.anim .art .stop{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1.25)}
+.anim .art .stop{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 .anim .art .stop.on{opacity:1;transform:none}
-#hn{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1.4)}
+#hn{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .anim #hn{transform:scale(0)}
 .anim .art.meta #hn{transform:scale(1)}
 .pista-h{position:absolute;left:0;right:0;bottom:-26px;text-align:left;font-size:12px;color:var(--piz);transition:opacity .3s}

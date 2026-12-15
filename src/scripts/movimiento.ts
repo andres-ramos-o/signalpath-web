@@ -3,8 +3,9 @@ export const quieto = (): boolean => matchMedia('(prefers-reduced-motion: reduce
 
 /** Aparición suave de bloques al entrar en pantalla. */
 export function iniciarAparicion(grupos: string[]): void {
-  if (quieto() || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('anim');
+  if (!('IntersectionObserver' in window)) return;
+  // con "reducir movimiento" no se desliza nada: solo un fundido corto
+  document.documentElement.classList.add(quieto() ? 'suave' : 'anim');
   const els: HTMLElement[] = [];
   for (const g of grupos)
     document.querySelectorAll<HTMLElement>(g).forEach((el, i) => {

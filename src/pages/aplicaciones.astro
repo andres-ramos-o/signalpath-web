@@ -521,22 +521,21 @@ const iso = capasIso();
       </p>
     </div>
   </section>
+  <script>
+    import { iniciarPortadaApps } from '../scripts/portada-apps';
+    import { iniciarAparicion } from '../scripts/movimiento';
+    iniciarPortadaApps();
+    iniciarAparicion([
+      '.sh',
+      '.bento > .tile',
+      '.paso',
+      '.cobro',
+      '.desc',
+      '.tam',
+      '.planes > div',
+      '.caso',
+      '.faq > details',
+      '.cierre .wrap > *',
+    ]);
+  </script>
 </Base>
-
-<script>
-  import { iniciarPortadaApps } from '../scripts/portada-apps';
-  import { iniciarAparicion } from '../scripts/movimiento';
-  iniciarPortadaApps();
-  iniciarAparicion([
-    '.sh',
-    '.bento > .tile',
-    '.paso',
-    '.cobro',
-    '.desc',
-    '.tam',
-    '.planes > div',
-    '.caso',
-    '.faq > details',
-    '.cierre .wrap > *',
-  ]);
-</script>
