@@ -284,6 +284,17 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
 @media(min-width:1300px){.ruta{display:block}.barra{display:none}}
 @media(prefers-reduced-motion:reduce){.anim .rv,.anim .art .stop{opacity:1;transform:none;transition:none;animation:none}.ruta .fin{transition:none}}
 @media(max-width:900px){header nav{display:flex}header nav a:not(.ap){display:none}}
+@media(max-width:600px){
+  .art{aspect-ratio:4/5}
+  .art .s{height:auto;width:70%}
+  .stop{width:43%;padding:8px 10px;font-size:12px;border-radius:11px}
+  .stop small{font-size:10.5px;margin-bottom:2px}
+  .stop .bar{display:none}
+  .stop .slots i{height:19px;font-size:10px;line-height:19px}
+  .stop.s2{top:27%}.stop.s3{top:53%}
+}
+.flota{transition:opacity .3s,transform .3s}
+.flota.oculta{opacity:0;transform:translateY(14px);pointer-events:none}
 </style>
 </head>
 <body>
@@ -536,7 +547,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
   </div>
 </footer>
 
-<a class="flota js-wa" href="#" data-msg="Hola, vi el sitio de Signalpath y quiero información." aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+<a class="flota oculta js-wa" href="#" data-msg="Hola, vi el sitio de Signalpath y quiero información." aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 {
@@ -664,6 +675,8 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:v
   for (const s of document.querySelectorAll('.js-num')) s.textContent = WA.slice(2).replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3');
 
 }
+  // botón flotante: aparece al pasar la portada
+  (() => { const fl = document.querySelector('.flota'); const v = () => fl.classList.toggle('oculta', scrollY < innerHeight * .7); addEventListener('scroll', v, { passive: true }); v(); })();
 </script>
 </body>
 </html>
