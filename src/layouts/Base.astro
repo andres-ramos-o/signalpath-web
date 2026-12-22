@@ -12,6 +12,8 @@ import Ruta from '../components/Ruta.astro';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import Flotante from '../components/Flotante.astro';
+import Analitica from '../components/Analitica.astro';
+import { INDEXAR, NEGOCIO, WHATSAPP } from '../config';
 
 interface Enlace {
   href: string;
@@ -26,8 +28,57 @@ interface Props {
   otra: Enlace;
   anclas: Enlace[];
   waMsg: string;
+  /** imagen para compartir, relativa a public/ (por ejemplo og/web.png) */
+  imagen?: string;
+  /** false para páginas que no deben aparecer en buscadores (404) */
+  indexar?: boolean;
+  /** true solo en la página principal: agrega los datos de negocio local para Google */
+  datosNegocio?: boolean;
 }
-const { titulo, descripcion, resumen, claseHtml, inicio, otra, anclas, waMsg } = Astro.props;
+const {
+  titulo,
+  descripcion,
+  resumen,
+  claseHtml,
+  inicio,
+  otra,
+  anclas,
+  waMsg,
+  imagen = 'og/web.png',
+  indexar = true,
+  datosNegocio = false,
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const enSitio = (ruta: string) => new URL(base + ruta, Astro.site).href;
+// URL canónica: /signalpath-web/ para la portada, /signalpath-web/aplicaciones.html para las demás
+const canonica = new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site).href;
+const imagenUrl = enSitio(imagen);
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: NEGOCIO.nombre,
+  slogan: NEGOCIO.lema,
+  description: NEGOCIO.descripcion,
+  url: enSitio(''),
+  logo: enSitio('icon-512.png'),
+  image: enSitio('og/web.png'),
+  telephone: NEGOCIO.telefono,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: NEGOCIO.ciudad,
+    addressRegion: NEGOCIO.estado,
+    addressCountry: 'MX',
+  },
+  areaServed: NEGOCIO.zonas.map((z) => ({ '@type': 'City', name: z })),
+  priceRange: '$$',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: NEGOCIO.telefono,
+    url: `https://wa.me/${WHATSAPP}`,
+    availableLanguage: 'es',
+  },
+};
 ---
 
 <!doctype html>
@@ -38,7 +89,27 @@ const { titulo, descripcion, resumen, claseHtml, inicio, otra, anclas, waMsg } =
     <title>{titulo}</title>
     <meta name="claude:search" content={resumen} />
     <meta name="description" content={descripcion} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} />
+    {indexar && INDEXAR ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0A1A38" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Signalpath" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titulo} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenUrl} />
+    {datosNegocio && <script type="application/ld+json" set:html={JSON.stringify(negocio)} />}
+    <Analitica />
   </head>
   <body>
     <Iconos />
